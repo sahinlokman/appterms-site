@@ -1,0 +1,14 @@
+{
+  "interstitialFirstFlight": 4,
+  "interstitialMinFlights": 2,
+  "interstitialMinSeconds": 60,
+  "interstitialPostRvSeconds": 60,
+  "replaceRewardedIfNotLoaded": true,
+  "starterOfferEnabled": true,
+  "starterOfferHours": 48,
+  "starterOfferMinFlights": 3,
+  "dynamicCoinsEnabled": true,
+  "weeklyGemPassEnabled": true,
+  "skipTicketsEnabled": true,
+  "shopButtonShakeSeconds": 5
+}
