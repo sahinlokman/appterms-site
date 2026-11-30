@@ -10,5 +10,15 @@
   "dynamicCoinsEnabled": true,
   "weeklyGemPassEnabled": true,
   "skipTicketsEnabled": true,
-  "shopButtonShakeSeconds": 5
+  "shopButtonShakeSeconds": 5,
+  "periodicChestMinutes": 180,
+  "skyStreakEnabled": true,
+  "flightPassEnabled": true,
+  "piggyBankEnabled": true,
+  "tournamentEnabled": true,
+  "unlockWingsEnabled": true,
+  "rocketRvDailyMax": 3,
+  "softRestartKeepWreck": true,
+  "minVersion": "",
+  "recommendedVersion": ""
 }
