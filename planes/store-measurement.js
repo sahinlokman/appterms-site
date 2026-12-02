@@ -1,54 +1,93 @@
 (() => {
   const tagId = 'AW-18315029138';
-  const destination = tagId + '/lwnlCMrqosMdEJLVpJ1E';
-  const consent = document.getElementById('measure-clicks');
+  const conversion = tagId + '/lwnlCMrqosMdEJLVpJ1E';
+  const preferenceKey = 'slingjet.google-ads.measurement';
   const panel = document.getElementById('store-measurement');
+  const options = document.getElementById('measurement-options');
+  const controls = options.querySelectorAll('button[data-measurement]');
+  let preference = '';
   let initialized = false;
 
-  if (navigator.language.toLowerCase().startsWith('tr')) {
-    panel.lang = 'tr';
-    document.getElementById('measurement-label').textContent =
-      'Google Ads’in mağaza tıklamalarımı ölçmesine izin veriyorum';
-    document.getElementById('measurement-info').textContent =
-      'Bu ziyaret için isteğe bağlıdır. Google, hangi reklamların mağaza ziyaretine yol açtığını ölçmek için çerezleri ve reklam tıklama kimliklerini kullanabilir. İzni istediğiniz zaman kapatabilirsiniz.';
-    document.getElementById('measurement-privacy').textContent = 'Google bu verileri nasıl kullanır?';
+  try {
+    const saved = localStorage.getItem(preferenceKey);
+    if (saved === 'granted' || saved === 'disabled') preference = saved;
+  } catch {
+    // The visitor can still change the preference for this page.
   }
-  consent.checked = false;
-  panel.hidden = false;
 
   function gtag() {
     window.dataLayer.push(arguments);
   }
 
-  consent.addEventListener('change', () => {
-    if (!consent.checked && !initialized) return;
-    const state = consent.checked ? 'granted' : 'denied';
-    window.dataLayer = window.dataLayer || [];
-    gtag('consent', initialized ? 'update' : 'default', {
-      ad_storage: state,
-      ad_user_data: state,
+  function applyConsent(command, adConsent) {
+    gtag('consent', command, {
+      ad_storage: adConsent,
+      ad_user_data: adConsent,
       ad_personalization: 'denied',
       analytics_storage: 'denied'
     });
-    if (initialized || !consent.checked) return;
-    initialized = true;
+  }
+
+  function initialize() {
+    window.dataLayer = window.dataLayer || [];
+    applyConsent('default', 'denied');
+    gtag('set', 'ads_data_redaction', true);
+    if (preference === 'granted') applyConsent('update', 'granted');
     gtag('js', new Date());
     gtag('config', tagId, {
       cookie_domain: 'none',
       cookie_path: '/planes',
-      allow_ad_personalization_signals: false
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      send_page_view: false
     });
+
+    initialized = true;
     const script = document.createElement('script');
     script.async = true;
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + tagId;
     document.head.appendChild(script);
-  });
+  }
 
-  for (const link of document.querySelectorAll('a[data-store]')) {
-    link.addEventListener('click', () => {
-      if (initialized && consent.checked) {
-        gtag('event', 'conversion', {send_to: destination, value: 0, currency: 'TRY'});
+  function updateControls() {
+    for (const button of controls) {
+      button.setAttribute('aria-pressed', String(button.dataset.measurement === preference));
+    }
+  }
+
+  for (const button of controls) {
+    button.addEventListener('click', () => {
+      const selection = button.dataset.measurement;
+      if (selection === preference) return;
+
+      preference = selection;
+      try {
+        localStorage.setItem(preferenceKey, preference);
+      } catch {
+        // Retain the in-memory preference when storage is blocked.
       }
+
+      if (initialized) {
+        applyConsent('update', preference === 'granted' ? 'granted' : 'denied');
+      } else if (preference === 'granted') {
+        initialize();
+      }
+      updateControls();
     });
   }
+
+  for (const link of document.querySelectorAll('a[data-store]')) {
+    link.addEventListener('click', (event) => {
+      if (event.defaultPrevented || preference === 'disabled') return;
+      gtag('event', 'conversion', { send_to: conversion, value: 0, currency: 'TRY' });
+    });
+  }
+
+  document.querySelector('a[href="#store-measurement"]').addEventListener('click', () => {
+    panel.open = true;
+  });
+  options.hidden = false;
+  panel.open = !preference || location.hash === '#store-measurement';
+  updateControls();
+  if (preference !== 'disabled') initialize();
 })();
