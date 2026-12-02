@@ -3,8 +3,8 @@
     es: {
       description: 'Lanza tu avión, atraviesa aros y esquiva obstáculos en Slingjet. Descárgalo para Android o iPhone.',
       intro: 'Lanza tu avión, atraviesa aros y esquiva obstáculos.',
-      android: 'Descargar para Android',
-      ios: 'Descargar para iPhone',
+      appStore: 'Descárgalo en el App Store',
+      googlePlay: 'Descargar en Google Play',
       measurement: 'Medición de Google Ads',
       measurementInfo: 'Google Ads mide los clics hacia las tiendas sin cookies de publicidad de forma predeterminada. Puedes permitir la medición con cookies o desactivar el envío de clics a Google Ads.',
       googlePrivacy: 'Cómo usa Google estos datos',
@@ -20,8 +20,8 @@
     tr: {
       description: 'Slingjet’te uçağını fırlat, halkalardan geç ve engelleri aş. Android veya iPhone için indir.',
       intro: 'Uçağını fırlat, halkalardan geç ve engelleri aş.',
-      android: 'Android için indir',
-      ios: 'iPhone için indir',
+      appStore: 'App Store’dan indirin',
+      googlePlay: 'Google Play’den indirin',
       measurement: 'Google Ads ölçümü',
       measurementInfo: 'Google Ads mağazaya giden tıklamaları varsayılan olarak reklam çerezi olmadan ölçer. Ölçüm çerezlerine izin verebilir veya tıklamaların Google Ads’e gönderilmesini kapatabilirsin.',
       googlePrivacy: 'Google bu verileri nasıl kullanır?',
@@ -41,10 +41,16 @@
   const description = document.querySelector('[data-description]');
   const copyFields = [...document.querySelectorAll('[data-copy]')];
   const labelFields = [...document.querySelectorAll('[data-label]')];
+  const badges = [...document.querySelectorAll('[data-store-badge]')].map(image => ({
+    image,
+    source: image.getAttribute('src')
+  }));
   const english = { description: description.content };
 
   for (const node of copyFields) english[node.dataset.copy] = node.textContent;
   for (const node of labelFields) english[node.dataset.label] = node.getAttribute('aria-label');
+
+  for (const { image } of badges) english[image.dataset.storeBadge] = image.alt;
 
   function render(lang) {
     const copy = translations[lang] || english;
@@ -53,6 +59,11 @@
 
     for (const node of copyFields) node.textContent = copy[node.dataset.copy];
     for (const node of labelFields) node.setAttribute('aria-label', copy[node.dataset.label]);
+
+    for (const { image, source } of badges) {
+      image.alt = copy[image.dataset.storeBadge];
+      image.src = source.replace('-en.', '-' + lang + '.');
+    }
 
     for (const link of links) {
       const url = new URL(location.href);
