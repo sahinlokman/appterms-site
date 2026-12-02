@@ -14,9 +14,6 @@
     link,
     destination: link.href
   }));
-  const panel = document.getElementById('store-measurement');
-  const options = document.getElementById('measurement-options');
-  const controls = options.querySelectorAll('button[data-measurement]');
   let preference = '';
   let attributionAllowed = false;
   let initialized = false;
@@ -62,6 +59,13 @@
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + tagId;
     document.head.appendChild(script);
   }
+
+  if (preference !== 'disabled') initialize();
+
+  const panel = document.getElementById('store-measurement');
+  if (!panel) return;
+  const options = document.getElementById('measurement-options');
+  const controls = options.querySelectorAll('button[data-measurement]');
 
   function updateControls() {
     for (const button of controls) {
@@ -116,5 +120,4 @@
   panel.open = location.hash === '#store-measurement' ||
     (isMexicoCampaign && !trackingRestricted && preference !== 'disabled' && !attributionAllowed);
   updateControls();
-  if (preference !== 'disabled') initialize();
 })();
