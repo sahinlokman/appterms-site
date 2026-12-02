@@ -83,11 +83,8 @@
     });
   }
 
-  document.querySelector('a[href="#store-measurement"]').addEventListener('click', () => {
-    panel.open = true;
-  });
   options.hidden = false;
-  panel.open = !preference || location.hash === '#store-measurement';
+  panel.open = location.hash === '#store-measurement';
   updateControls();
   if (preference !== 'disabled') initialize();
 })();
