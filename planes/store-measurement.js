@@ -1,6 +1,7 @@
 (() => {
   const tagId = 'AW-18315029138';
-  const conversion = tagId + '/lwnlCMrqosMdEJLVpJ1E';
+  const visitConversion = tagId + '/zKyhCKuWpcQdEJLVpJ1E';
+  const storeConversion = tagId + '/lwnlCMrqosMdEJLVpJ1E';
   const preferenceKey = 'slingjet.google-ads.measurement';
   const attributionKey = 'slingjet.tenjin.web-measurement';
   const query = new URL(location.href).searchParams;
@@ -54,15 +55,18 @@
     });
 
     initialized = true;
+    if (landing && !trackingRestricted) {
+      gtag('event', 'conversion', { send_to: visitConversion, value: 0, currency: 'TRY' });
+    }
     const script = document.createElement('script');
     script.async = true;
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + tagId;
     document.head.appendChild(script);
   }
 
-  if (preference !== 'disabled') initialize();
-
   const panel = document.getElementById('store-measurement');
+  const landing = panel && storeLinks.length && /^\/planes\/(index\.html)?$/.test(location.pathname);
+  if (preference !== 'disabled') initialize();
   if (!panel) return;
   const options = document.getElementById('measurement-options');
   const controls = options.querySelectorAll('button[data-measurement]');
@@ -112,7 +116,7 @@
   for (const link of document.querySelectorAll('a[data-store]')) {
     link.addEventListener('click', (event) => {
       if (event.defaultPrevented || preference === 'disabled') return;
-      gtag('event', 'conversion', { send_to: conversion, value: 0, currency: 'TRY' });
+      gtag('event', 'conversion', { send_to: storeConversion, value: 0, currency: 'TRY' });
     });
   }
 
