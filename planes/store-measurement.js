@@ -6,7 +6,8 @@
   const attributionKey = 'slingjet.tenjin.web-measurement';
   const query = new URL(location.href).searchParams;
   const isMexicoCampaign = query.get('gad_campaignid') === '24580261095';
-  const trackingRestricted = navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true;
+  const trackingRestricted = navigator.globalPrivacyControl === true ||
+    [navigator.doNotTrack, window.doNotTrack, navigator.msDoNotTrack].some(v => ['1', 'yes'].includes(String(v)));
   const campaignLinks = {
     android: 'https://track.tenjin.io/v0/click/fZEf82V3YZ088bOItGWNjm',
     ios: 'https://track.tenjin.io/v0/click/bbRuB20p6n2mHVFb4mGBFB'
@@ -21,7 +22,7 @@
 
   try {
     const saved = localStorage.getItem(preferenceKey);
-    if (saved === 'granted' || saved === 'disabled') preference = saved;
+    if (['granted', 'limited', 'disabled'].includes(saved)) preference = saved;
     attributionAllowed = localStorage.getItem(attributionKey) === 'granted';
   } catch {
     // The visitor can still change the preference for this page.
@@ -66,15 +67,19 @@
 
   const panel = document.getElementById('store-measurement');
   const landing = panel && storeLinks.length && /^\/planes\/(index\.html)?$/.test(location.pathname);
-  if (preference !== 'disabled') initialize();
+  const dialog = document.getElementById('mx-consent');
+  const mexico = isMexicoCampaign || /^es-MX$/i.test(navigator.language);
+  const prompt = landing && mexico && !trackingRestricted && !preference &&
+    location.hash !== '#store-measurement' && typeof dialog?.showModal === 'function';
+  // Wait for the initial choice so a new visitor sends only one landing conversion.
+  if (!prompt && preference !== 'disabled') initialize();
   if (!panel) return;
   // Use a fixed campaign label. Never forward the original query, referrer or click IDs to Umami.
   let counted = false;
 
-  function countVisitOrClick(store) {
+  function measure(name) {
     if (!landing || trackingRestricted || preference === 'disabled') return;
     if (!['appterms.site', 'www.appterms.site'].includes(location.hostname)) return;
-    if ([navigator.doNotTrack, window.doNotTrack, navigator.msDoNotTrack].some(v => ['1', 'yes'].includes(String(v)))) return;
     try {
       if (localStorage.getItem('umami.disabled')) return;
     } catch {
@@ -101,9 +106,9 @@
       counted = true;
       send();
     }
-    if (store === 'android' || store === 'ios') send('store_' + store);
+    if (name) send(name);
   }
-  countVisitOrClick();
+  measure();
 
   const options = document.getElementById('measurement-options');
   const controls = options.querySelectorAll('button[data-measurement]');
@@ -129,9 +134,13 @@
     }
   }
 
-  for (const button of controls) {
+  const choices = [...controls, ...(dialog?.querySelectorAll('button[data-measurement]') || [])];
+  for (const button of choices) {
     button.addEventListener('click', () => {
       const selection = button.dataset.measurement;
+      const fromPrompt = dialog?.contains(button);
+      if (fromPrompt && !dialog.open) return;
+      const changed = selection !== preference || (selection === 'granted' && !attributionAllowed);
       preference = selection;
       attributionAllowed = selection === 'granted';
       try {
@@ -143,11 +152,16 @@
 
       if (initialized) {
         applyConsent('update', preference === 'granted' ? 'granted' : 'denied');
-      } else if (preference === 'granted') {
+      } else if (preference !== 'disabled') {
         initialize();
       }
       updateControls();
-      countVisitOrClick();
+      if (fromPrompt) {
+        measure(selection === 'granted' ? 'consent_accepted' : 'consent_rejected');
+        dialog.close();
+      } else if (changed) {
+        measure(selection === 'granted' ? 'settings_accepted' : 'settings_limited');
+      }
     });
   }
 
@@ -155,12 +169,19 @@
     link.addEventListener('click', (event) => {
       if (event.defaultPrevented || preference === 'disabled') return;
       gtag('event', 'conversion', { send_to: storeConversion, value: 0, currency: 'TRY' });
-      countVisitOrClick(link.dataset.store);
+      measure('store_' + link.dataset.store);
     });
   }
 
   options.hidden = false;
-  panel.open = location.hash === '#store-measurement' ||
-    (isMexicoCampaign && !trackingRestricted && preference !== 'disabled' && !attributionAllowed);
+  panel.open = location.hash === '#store-measurement';
   updateControls();
+  if (prompt) {
+    dialog.addEventListener('close', () => {
+      // Escape leaves the choice unset. Keep the default cookieless mode.
+      if (!initialized && preference !== 'disabled') initialize();
+    });
+    dialog.showModal();
+    measure('consent_shown');
+  }
 })();

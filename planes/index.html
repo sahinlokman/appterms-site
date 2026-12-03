@@ -13,9 +13,9 @@
   <meta property="og:image" content="https://appterms.site/planes/media/logo.webp">
   <link rel="canonical" href="https://appterms.site/planes/">
   <link rel="icon" href="media/icon.webp">
-  <link rel="stylesheet" href="landing.css?v=20261202.3">
-  <script defer src="landing.js?v=20261203.2"></script>
-  <script defer src="store-measurement.js?v=20261203.3"></script>
+  <link rel="stylesheet" href="landing.css?v=20261203.4">
+  <script defer src="landing.js?v=20261203.4"></script>
+  <script defer src="store-measurement.js?v=20261203.4"></script>
 </head>
 <body>
   <main class="download shell">
@@ -53,11 +53,23 @@
         <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener" data-copy="googlePrivacy">How Google uses this data</a>
         <div class="measurement-options" id="measurement-options" hidden>
           <button type="button" data-measurement="disabled" data-copy="decline" aria-pressed="false">Turn off measurement</button>
+          <button type="button" data-measurement="limited" data-copy="limited" aria-pressed="false">Measure without ad cookies</button>
           <button type="button" data-measurement="granted" data-copy="allow" aria-pressed="false">Allow ad measurement</button>
         </div>
       </div>
     </details>
     <small class="copyright">© 2026 Lokman Şahin</small>
   </footer>
+  <dialog id="mx-consent" lang="es-MX" aria-labelledby="mx-title" aria-describedby="mx-info mx-note">
+    <img src="media/logo.webp" width="60" height="60" alt="">
+    <h2 id="mx-title" tabindex="-1" autofocus>Ayúdanos a mejorar Slingjet</h2>
+    <p id="mx-info">¿Nos permites usar cookies de Google Ads y enlaces de Tenjin para saber qué anuncios generan instalaciones del juego?</p>
+    <p id="mx-note">Si rechazas, la medición continúa sin cookies publicitarias. Umami cuenta las visitas, los clics y las respuestas. Puedes cambiar tu decisión en «Medición de anuncios».</p>
+    <a href="privacy/#es" target="_blank" rel="noopener">Aviso de privacidad</a>
+    <div class="mx-actions">
+      <button type="button" data-measurement="limited">Rechazar</button>
+      <button type="button" data-measurement="granted">Aceptar</button>
+    </div>
+  </dialog>
 </body>
 </html>

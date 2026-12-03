@@ -8,6 +8,7 @@
       measurement: 'Medición de anuncios',
       measurementInfo: 'Google Ads mide por separado las visitas a esta página y los clics hacia las tiendas sin cookies de publicidad de forma predeterminada. Si permites la medición, Google podrá usar cookies y los enlaces del anuncio de México pasarán por Tenjin para relacionar las visitas a la tienda con las instalaciones del juego. Nuestro contador Umami registra visitas y clics por campaña. Puedes desactivar la medición cuando quieras.',
       googlePrivacy: 'Cómo usa Google estos datos',
+      limited: 'Medir sin cookies publicitarias',
       decline: 'Desactivar medición',
       allow: 'Permitir medición de anuncios',
       privacy: 'Privacidad',
@@ -25,6 +26,7 @@
       measurement: 'Reklam ölçümü',
       measurementInfo: 'Google Ads bu sayfanın açılmasını ve mağaza tıklamalarını ayrı ayrı, varsayılan olarak reklam çerezi olmadan ölçer. Ölçüme izin verirsen Google çerez kullanabilir. Meksika reklamından açılan mağaza bağlantıları, mağaza ziyaretini oyun kurulumuyla eşleştirmek için Tenjin üzerinden geçer. Umami ile ziyaretleri ve mağaza tıklamalarını kampanya bazında ayrıca sayıyoruz. Ölçümü istediğin zaman kapatabilirsin.',
       googlePrivacy: 'Google bu verileri nasıl kullanır?',
+      limited: 'Reklam çerezi olmadan ölç',
       decline: 'Ölçümü kapat',
       allow: 'Reklam ölçümüne izin ver',
       privacy: 'Gizlilik',
@@ -89,12 +91,13 @@
 
   const supported = links.map(link => link.lang);
   const requested = new URL(location.href).searchParams.get('lang');
+  const mxAd = new URL(location.href).searchParams.get('gad_campaignid') === '24580261095';
   const preferredLanguages = [...(navigator.languages || []), navigator.language];
   const browserLanguage = preferredLanguages
     .filter(Boolean)
     .map(language => language.toLowerCase().split('-')[0])
     .find(language => supported.includes(language));
 
-  render(supported.includes(requested) ? requested : browserLanguage || 'en');
+  render(supported.includes(requested) ? requested : mxAd ? 'es' : browserLanguage || 'en');
   languageMenu.hidden = false;
 })();

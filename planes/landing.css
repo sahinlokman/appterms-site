@@ -166,3 +166,40 @@ html:lang(en) .store-google-play img {
 .measurement-options button:hover { background: #e4eff9; }
 .measurement-options button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--paper); }
 .copyright { display: block; }
+
+#mx-consent {
+  width: min(28rem, calc(100% - 32px));
+  max-height: 90vh;
+  max-height: 90dvh;
+  padding: clamp(18px, 5vw, 28px);
+  border: 0;
+  border-radius: 20px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 16px 64px #071d3938;
+  overscroll-behavior: contain;
+}
+#mx-consent:not([open]) { display: none; }
+#mx-consent::backdrop { background: rgb(10 30 52 / 58%); }
+#mx-consent img { display: block; border-radius: 14px; }
+#mx-title { margin: 16px 0 12px; font: 800 2rem/1.08 "Barlow Condensed", system-ui, sans-serif; }
+#mx-consent p { margin: 0 0 12px; }
+#mx-note, #mx-consent a { font-size: .9rem; }
+#mx-note { color: var(--muted); }
+.mx-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+.mx-actions button {
+  min-height: 48px;
+  padding: 10px 4px;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--accent);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.mx-actions [data-measurement="granted"] { background: var(--accent); color: white; }
+.mx-actions button:hover { box-shadow: 0 0 0 2px var(--accent); }
+
+/* The heading receives initial dialog focus without selecting either choice. */
+#mx-title:focus { outline: none; }
