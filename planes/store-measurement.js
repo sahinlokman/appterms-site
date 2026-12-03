@@ -68,6 +68,29 @@
   const landing = panel && storeLinks.length && /^\/planes\/(index\.html)?$/.test(location.pathname);
   if (preference !== 'disabled') initialize();
   if (!panel) return;
+  // Use a fixed campaign label. Never forward the original query, referrer or click IDs to Umami.
+  let counted = false;
+  let ready = false;
+  function countVisitOrClick(store) {
+    if (!landing || !ready || !window.umami || trackingRestricted || preference === 'disabled') return;
+    const google = ['gclid', 'wbraid', 'gbraid'].some(key => query.get(key));
+    const campaign = isMexicoCampaign ? 'slingjet_mx' : google ? 'google_unspecified' : '';
+    const url = '/planes/' + (campaign ? '?utm_source=google&utm_medium=paid&utm_campaign=' + campaign : '');
+    const send = name => window.umami.track(({ website, hostname, language, screen }) => ({
+      website, hostname, language, screen, url, title: 'Slingjet', referrer: '', name
+    }));
+    if (!counted) {
+      counted = true;
+      send();
+    }
+    if (store === 'android' || store === 'ios') send('store_' + store);
+  }
+  // Both scripts are deferred. Wait for the independent tracker before counting.
+  document.addEventListener('DOMContentLoaded', () => {
+    ready = true;
+    countVisitOrClick();
+  }, { once: true });
+
   const options = document.getElementById('measurement-options');
   const controls = options.querySelectorAll('button[data-measurement]');
 
@@ -110,6 +133,7 @@
         initialize();
       }
       updateControls();
+      countVisitOrClick();
     });
   }
 
@@ -117,6 +141,7 @@
     link.addEventListener('click', (event) => {
       if (event.defaultPrevented || preference === 'disabled') return;
       gtag('event', 'conversion', { send_to: storeConversion, value: 0, currency: 'TRY' });
+      countVisitOrClick(link.dataset.store);
     });
   }
 
