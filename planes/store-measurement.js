@@ -70,26 +70,40 @@
   if (!panel) return;
   // Use a fixed campaign label. Never forward the original query, referrer or click IDs to Umami.
   let counted = false;
-  let ready = false;
+
   function countVisitOrClick(store) {
-    if (!landing || !ready || !window.umami || trackingRestricted || preference === 'disabled') return;
+    if (!landing || trackingRestricted || preference === 'disabled') return;
+    if (!['appterms.site', 'www.appterms.site'].includes(location.hostname)) return;
+    if ([navigator.doNotTrack, window.doNotTrack, navigator.msDoNotTrack].some(v => ['1', 'yes'].includes(String(v)))) return;
+    try {
+      if (localStorage.getItem('umami.disabled')) return;
+    } catch {
+      // Storage may be blocked. No identifier is needed.
+    }
     const google = ['gclid', 'wbraid', 'gbraid'].some(key => query.get(key));
     const campaign = isMexicoCampaign ? 'slingjet_mx' : google ? 'google_unspecified' : '';
     const url = '/planes/' + (campaign ? '?utm_source=google&utm_medium=paid&utm_campaign=' + campaign : '');
-    const send = name => window.umami.track(({ website, hostname, language, screen }) => ({
-      website, hostname, language, screen, url, title: 'Slingjet', referrer: '', name
-    }));
+    // The collector permits only Content-Type on cross-origin requests.
+    const send = name => {
+      const payload = {
+        website: 'e9923d63-e4dc-4081-88ee-949d1e4c700e',
+        hostname: location.hostname, language: navigator.language,
+        screen: window.screen.width + 'x' + window.screen.height,
+        url, title: 'Slingjet', referrer: '', name
+      };
+      fetch('https://stats.roomivo.online/api/send', {
+        method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'event', payload })
+      }).catch(() => {});
+    };
     if (!counted) {
       counted = true;
       send();
     }
     if (store === 'android' || store === 'ios') send('store_' + store);
   }
-  // Both scripts are deferred. Wait for the independent tracker before counting.
-  document.addEventListener('DOMContentLoaded', () => {
-    ready = true;
-    countVisitOrClick();
-  }, { once: true });
+  countVisitOrClick();
 
   const options = document.getElementById('measurement-options');
   const controls = options.querySelectorAll('button[data-measurement]');
