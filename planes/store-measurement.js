@@ -6,9 +6,16 @@
   const attributionKey = 'slingjet.tenjin.web-measurement';
   const query = new URL(location.href).searchParams;
   const isMexicoCampaign = query.get('gad_campaignid') === '24580261095';
+  const clickKeys = ['gclid', 'gbraid', 'wbraid'].filter(key => query.get(key)?.trim());
+  // A click identifier alone cannot establish the Mexico campaign.
+  const unknownGoogle = !query.get('gad_campaignid') && clickKeys.length > 0;
+  const expandedKey = 'slingjet.tenjin.google-links';
   const trackingRestricted = navigator.globalPrivacyControl === true ||
     [navigator.doNotTrack, window.doNotTrack, navigator.msDoNotTrack].some(v => ['1', 'yes'].includes(String(v)));
-  const campaignLinks = {
+  const campaignLinks = unknownGoogle ? {
+    android: 'https://track.tenjin.io/v0/click/f2TsWwzihHOFdAxExJ2gQC',
+    ios: 'https://track.tenjin.io/v0/click/B5VVchMYooQF8UJyXMnEJ'
+  } : {
     android: 'https://track.tenjin.io/v0/click/fZEf82V3YZ088bOItGWNjm',
     ios: 'https://track.tenjin.io/v0/click/bbRuB20p6n2mHVFb4mGBFB'
   };
@@ -23,7 +30,8 @@
   try {
     const saved = localStorage.getItem(preferenceKey);
     if (['granted', 'limited', 'disabled'].includes(saved)) preference = saved;
-    attributionAllowed = localStorage.getItem(attributionKey) === 'granted';
+    attributionAllowed = localStorage.getItem(attributionKey) === 'granted' &&
+      (!unknownGoogle || localStorage.getItem(expandedKey) === 'granted');
   } catch {
     // The visitor can still change the preference for this page.
   }
@@ -69,7 +77,8 @@
   const landing = panel && storeLinks.length && /^\/planes\/(index\.html)?$/.test(location.pathname);
   const dialog = document.getElementById('mx-consent');
   const mexico = isMexicoCampaign || /^es-MX$/i.test(navigator.language);
-  const prompt = landing && mexico && !trackingRestricted && !preference &&
+  const prompt = landing && mexico && !trackingRestricted &&
+    (!preference || (unknownGoogle && preference === 'granted' && !attributionAllowed)) &&
     location.hash !== '#store-measurement' && typeof dialog?.showModal === 'function';
   // Wait for the initial choice so a new visitor sends only one landing conversion.
   if (!prompt && preference !== 'disabled') initialize();
@@ -77,7 +86,7 @@
   // Use a fixed campaign label. Never forward the original query, referrer or click IDs to Umami.
   let counted = false;
 
-  function measure(name) {
+  function measure(name, data) {
     if (!landing || trackingRestricted || preference === 'disabled') return;
     if (!['appterms.site', 'www.appterms.site'].includes(location.hostname)) return;
     try {
@@ -96,6 +105,7 @@
         screen: window.screen.width + 'x' + window.screen.height,
         url, title: 'Slingjet', referrer: '', name
       };
+      if (name && data) payload.data = data;
       fetch('https://stats.roomivo.online/api/send', {
         method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true,
         headers: { 'Content-Type': 'application/json' },
@@ -121,7 +131,7 @@
     for (const { link, destination } of storeLinks) {
       link.href = destination;
       const tracker = campaignLinks[link.dataset.store];
-      if (!tracker || !isMexicoCampaign || trackingRestricted || preference !== 'granted' || !attributionAllowed) continue;
+      if (!tracker || (!isMexicoCampaign && !unknownGoogle) || trackingRestricted || preference !== 'granted' || !attributionAllowed) continue;
 
       const url = new URL(tracker);
       url.searchParams.set('redirect_url', destination);
@@ -145,6 +155,7 @@
       attributionAllowed = selection === 'granted';
       try {
         localStorage.setItem(preferenceKey, preference);
+        localStorage.setItem(expandedKey, preference);
         localStorage.setItem(attributionKey, preference);
       } catch {
         // Retain the in-memory preference when storage is blocked.
@@ -167,9 +178,13 @@
 
   for (const link of document.querySelectorAll('a[data-store]')) {
     link.addEventListener('click', (event) => {
-      if (event.defaultPrevented || preference === 'disabled') return;
+      if (event.defaultPrevented || trackingRestricted || preference === 'disabled') return;
       gtag('event', 'conversion', { send_to: storeConversion, value: 0, currency: 'TRY' });
-      measure('store_' + link.dataset.store);
+      // Record the selected route, never the tracking URL or identifier.
+      const viaTenjin = link.href.startsWith('https://track.tenjin.io/v0/click/');
+      const data = { route: viaTenjin ? 'tenjin' : 'direct' };
+      if (viaTenjin) data.identifier_type = clickKeys.join('+') || 'none';
+      measure('store_' + link.dataset.store, data);
     });
   }
 
