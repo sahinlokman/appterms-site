@@ -17,8 +17,11 @@
   "piggyBankEnabled": true,
   "tournamentEnabled": true,
   "unlockWingsEnabled": true,
-  "rocketRvDailyMax": 3,
+  "rocketRvDailyMax": 0,
   "softRestartKeepWreck": true,
   "minVersion": "",
-  "recommendedVersion": ""
+  "recommendedVersion": "",
+  "contestEnabled": true,
+  "contestStart": "2026-12-14",
+  "contestDays": 7
 }
