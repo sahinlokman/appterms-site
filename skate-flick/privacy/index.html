@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy · Skate Flick</title>
-<meta name="description" content="How Skate Flick handles your data: no accounts, progress kept on your device, ads by Google AdMob and purchases through RevenueCat.">
+<meta name="description" content="How Skate Flick handles your data: no accounts, progress kept on your device, ads by Google AdMob, purchases through RevenueCat and install measurement through Tenjin.">
 <link rel="stylesheet" href="/skate-flick/style.css">
 <link rel="icon" href="/skate-flick/icon.png">
 </head>
@@ -13,22 +13,22 @@
   <div class="band-inner">
     <a class="logo" href="/skate-flick/">skate flick</a>
     <h1>Privacy Policy</h1>
-    <p>Effective 9 November 2026</p>
+    <p>Effective 23 December 2026</p>
     <nav class="links"><a href="/skate-flick/">Home</a><a href="/skate-flick/privacy/" aria-current="page">Privacy</a><a href="/skate-flick/terms/">Terms</a><a href="/skate-flick/support/">Support</a></nav>
   </div>
 </header>
 <main>
   <div class="card">
-    <p><strong>The short version.</strong> Skate Flick has no accounts and no sign-in. Your progress stays on your device. We don't run servers that receive your data and the game has no analytics or crash-reporting SDK. Two partners handle data for us: <strong>Google AdMob</strong> shows ads to free players, and <strong>RevenueCat</strong> checks your purchases so they unlock and can be restored.</p>
+    <p><strong>The short version.</strong> Skate Flick has no accounts and no sign-in, and your saved game stays on your device. These partners handle data for us: <strong>Google AdMob</strong> shows ads to free players, <strong>RevenueCat</strong> checks your purchases so they unlock and can be restored, and <strong>Tenjin</strong> measures installs, play milestones and ad revenue, so we know which of our ads bring players. Tenjin passes part of this on to <strong>Meta</strong>, where we advertise. Park files are downloaded from our server on <strong>Cloudflare</strong>. The game has no crash-reporting SDK.</p>
   </div>
 
   <p>Skate Flick ("the game") is made by Lokman Sahin, an independent developer ("we", "us"). This policy explains what data the game and its partners use, why, and the choices you have. Questions: <a href="mailto:lokman782782@gmail.com">lokman782782@gmail.com</a>.</p>
 
   <h2>Data kept on your device</h2>
-  <p>The game saves its state locally on your device: best scores and lines, gaps you've found, your trick book, chosen deck and settings, park goals, collected S-K-A-T-E letters, XP and level, daily challenge progress and streaks, how many sessions you've played, and timers that space out ads and offers. Purchase access is checked through RevenueCat as described below. This data is not sent to us. Deleting the game deletes it. Purchases can be restored after a reinstall (see below).</p>
+  <p>The game saves its state locally on your device: best scores and lines, gaps you've found, your trick book, chosen deck and settings, park goals, collected S-K-A-T-E letters, XP and level, daily challenge progress and streaks, coins, slow-mo boosts and what you bought with coins, how many sessions you've played, and timers that space out ads and offers. Purchase access is checked through RevenueCat as described below. The saved game itself is not sent to us; Tenjin receives some milestones from it, as described below. Deleting the game deletes it. Parks, the park bundle and Pro can be restored after a reinstall (see below); coin packs and slow-mo boost packs can't.</p>
 
   <h2>Ads (Google AdMob)</h2>
-  <p>Free players see two kinds of ads, served by the Google Mobile Ads SDK: a <em>rewarded</em> ad that you choose to watch to try a locked park for 20 minutes, and an occasional full-screen ad when you return to the menu after a ride. We cap how often ads appear. Buying any park, the park bundle or Skate Flick Pro turns off the full-screen ads, and Pro members see no ads. Ads are limited to content rated for general audiences (PG).</p>
+  <p>Free players see two kinds of ads, served by the Google Mobile Ads SDK: a <em>rewarded</em> ad that you choose to watch to try a locked park for 20 minutes, and an occasional full-screen ad when you return to the menu after a ride. We cap how often ads appear. Buying any park, the park bundle or Skate Flick Pro turns off the full-screen ads, and Pro members see no ads. Coin packs and slow-mo boost packs don't turn ads off. Ads are limited to content rated for general audiences (G).</p>
   <p>To show and measure ads, Google may collect:</p>
   <ul>
     <li>device identifiers: the advertising ID (IDFA on iOS, only if you allow tracking; the Android advertising ID) and the app set ID;</li>
@@ -49,9 +49,33 @@
   <ul>
     <li>a random app user ID created by the SDK (a pseudonymous identifier; the game does not ask for your name or email);</li>
     <li>your purchase history: products, prices, currency, dates, subscription status and the store's transaction and receipt data;</li>
-    <li>basic device and app information, such as operating system, app version, language and store country, plus the IP address of the request.</li>
+    <li>basic device and app information, such as operating system, app version, language and store country, plus the IP address of the request;</li>
+    <li>your device's advertising ID, the ID for Vendor on iPhone and your Tenjin installation ID (see below). On iPhone the game shares these only if you allow tracking, and in the EEA, the UK and Switzerland only if you agree in Google's consent message.</li>
   </ul>
-  <p>This is used only to provide what you bought, handle renewals and refunds reported by the store, and keep our sales records. See <a href="https://www.revenuecat.com/privacy">RevenueCat's privacy policy</a>.</p>
+  <p>The identifiers in the last point let a purchase be matched to the ad that led to the install. The rest is used only to provide what you bought, handle renewals and refunds reported by the store, and keep our sales records. See <a href="https://www.revenuecat.com/privacy">RevenueCat's privacy policy</a>.</p>
+
+  <h2>Install and ad measurement (Tenjin)</h2>
+  <p>We advertise the game and use <strong>Tenjin</strong> to see which ads bring players and how far those players get. This covers all players, including Pro members. The Tenjin SDK in the game sends Tenjin:</p>
+  <ul>
+    <li>identifiers: the advertising ID (IDFA on iOS, only if you allow tracking; the Android advertising ID), the ID for Vendor on iPhone or the app set ID on Android, and a random installation ID created by the SDK;</li>
+    <li>where the install came from: the install referrer from Google Play, Facebook or Instagram on Android, or Apple's attribution token for App Store ads on iPhone;</li>
+    <li>your IP address and device and app information, such as model, operating system, language, country, time zone and app version, and on Android the mobile carrier and connection type;</li>
+    <li>your sessions: when you open the game, how often and for how long;</li>
+    <li>milestones in the game: finishing or skipping the tutorial, rides, levels, park goals, daily challenges and events, watching a rewarded ad, seeing a purchase screen, sharing a replay photo (never the photo itself), and starting Pro or making another purchase (not the price);</li>
+    <li>what we earn from each ad shown in the game, with the ad unit and the currency.</li>
+  </ul>
+  <p>Tenjin uses this to work out which ad, if any, led to an install, to measure sessions and ad revenue, and to detect fraud. It works on our behalf. See <a href="https://tenjin.com/privacy/">Tenjin's privacy policy</a>.</p>
+  <p><strong>Meta.</strong> We advertise on Facebook and Instagram. Tenjin tells Meta about new installs and, on Android, about ad revenue and the first ride of players who came from a Meta ad, so that Meta can measure and improve our ads. See <a href="https://www.facebook.com/privacy/policy/">Meta's privacy policy</a>.</p>
+  <h3>Your choices for Tenjin</h3>
+  <ul>
+    <li><strong>EEA, UK and Switzerland.</strong> Nothing is sent to Tenjin until you have answered Google's consent message. If you don't agree to information being stored on or read from your device, the game sends Tenjin no advertising ID, no ad revenue and no milestones as they happen. The SDK still reports that the game was opened, with the app version, the number, length and dates of your sessions and, on Android, the random installation ID and the install referrer. On iPhone it also reports a number that sums up your progress: whether you've finished a first ride and the tutorial, reached level 5, come back to the game, watched a rewarded ad and made a purchase. Like any connection, these reports show Tenjin your IP address. You can change your answer under <strong>Settings &gt; Privacy choices</strong>.</li>
+    <li><strong>iPhone.</strong> If you decline tracking, Tenjin doesn't get the advertising ID. It still gets the other data listed above, with the ID for Vendor, and may then estimate which ad led to the install.</li>
+    <li><strong>Android.</strong> If you delete your advertising ID in the device settings described above, Tenjin no longer gets it.</li>
+    <li><strong>US states.</strong> The choice you make in Google's message applies to Google's ads. It doesn't change what Tenjin gets, so use the device settings above or email us.</li>
+  </ul>
+
+  <h2>Park downloads (Cloudflare)</h2>
+  <p>When you open a park other than Quarry, the game may download that park's files from our file server, which runs on Cloudflare. The request contains your IP address, as any download does. Our server only returns the file and doesn't save the request. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</p>
 
   <h2>The game engine (Unity)</h2>
   <p>Skate Flick is built with Unity. The Unity engine may send basic device statistics, such as device model, operating system and graphics hardware, to Unity Technologies to help it support devices. It does not include your name or contact details. See <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity's player privacy policy</a>.</p>
@@ -59,7 +83,7 @@
   <h2>What we don't do</h2>
   <ul>
     <li>No accounts or sign-in, and no access to your contacts, photo library, camera, microphone or precise location. Replay photo sharing creates an image locally and opens the operating system share sheet; you choose whether and where to send it.</li>
-    <li>No analytics or crash-reporting SDK of our own. We see only the aggregate reports that Apple, Google, AdMob and RevenueCat provide (installs, crashes, revenue).</li>
+    <li>No crash-reporting SDK. Crash reports reach us only through Apple and Google.</li>
     <li>We don't sell your personal information for money.</li>
   </ul>
 
@@ -74,13 +98,14 @@
     <tr><th>Purpose</th><th>Legal basis</th></tr>
     <tr><td>Personalised ads</td><td>Your consent, which you can withdraw in Settings &gt; Privacy choices</td></tr>
     <tr><td>Non-personalised ads, frequency capping, fraud prevention</td><td>Our legitimate interest in funding a free game</td></tr>
+    <tr><td>Measuring installs, milestones and ad revenue (Tenjin)</td><td>Your consent, which you can withdraw in Settings &gt; Privacy choices</td></tr>
     <tr><td>Purchases, restores and subscriptions</td><td>Performing our contract with you</td></tr>
     <tr><td>Sales and tax records</td><td>Legal obligation</td></tr>
   </table></div>
 
   <h2>Your rights</h2>
-  <p>Depending on where you live (for example under the GDPR, the UK GDPR or California's CCPA/CPRA), you may have the right to access, correct, delete or port your personal data, to object to or restrict processing, to withdraw consent, and to complain to your local data-protection authority. Personalised advertising can count as "sharing" for cross-context behavioural advertising under California law; you can opt out through the consent message, Settings &gt; Privacy choices or your device's ad settings.</p>
-  <p>Because we hold almost no data ourselves, email us at <a href="mailto:lokman782782@gmail.com">lokman782782@gmail.com</a> and we'll handle your request with RevenueCat, for example deleting the purchase record linked to your app user ID. A store order number helps us find it. For Google's ad data, use <a href="https://myadcenter.google.com/">My Ad Center</a> or the device settings above. We answer within 30 days and won't treat you differently for using your rights.</p>
+  <p>Depending on where you live (for example under the GDPR, the UK GDPR or California's CCPA/CPRA), you may have the right to access, correct, delete or port your personal data, to object to or restrict processing, to withdraw consent, and to complain to your local data-protection authority. Personalised advertising can count as "sharing" for cross-context behavioural advertising under California law; for Google's ads you can opt out through the consent message, Settings &gt; Privacy choices or your device's ad settings.</p>
+  <p>Because we hold almost no data ourselves, email us at <a href="mailto:lokman782782@gmail.com">lokman782782@gmail.com</a> and we'll handle your request with RevenueCat and Tenjin, for example deleting the purchase record linked to your app user ID. A store order number helps us find it. For Tenjin's records on Android, include the advertising ID shown in your device's ad settings. For Google's ad data, use <a href="https://myadcenter.google.com/">My Ad Center</a> or the device settings above. We answer within 30 days and won't treat you differently for using your rights.</p>
 
   <h2>Support requests</h2>
   <p>If you email support, we receive your email address and the information you choose to include, such as a device model, a problem description or a store order number. We use this information to respond to your request and resolve purchase or technical problems. Please do not send passwords, full payment card details or other unnecessary sensitive information. We retain support correspondence only as long as needed to resolve requests and meet applicable obligations.</p>
@@ -89,11 +114,12 @@
   <ul>
     <li>Data on your device: until you delete the game.</li>
     <li>RevenueCat purchase records: for as long as needed to provide your purchases and meet tax and accounting obligations, or until you ask us to delete them.</li>
-    <li>Google ad data: according to Google's own retention policies.</li>
+    <li>Tenjin: event-level data for up to 180 days and attribution records for up to 24 months, according to Tenjin's policy, or until you ask us to have them deleted.</li>
+    <li>Google and Meta ad data: according to their own retention policies.</li>
   </ul>
 
   <h2>International transfers and security</h2>
-  <p>Google and RevenueCat may process data in the United States and other countries. They use safeguards such as the EU Standard Contractual Clauses. Data sent between the game and these services is encrypted in transit (HTTPS).</p>
+  <p>Google, RevenueCat and Tenjin may process data in the United States and other countries. They use safeguards such as the EU Standard Contractual Clauses. Data sent between the game and these services is encrypted in transit (HTTPS).</p>
 
   <h2>Changes</h2>
   <p>If this policy changes, we'll update the date at the top and, for significant changes, mention it in the app's update notes.</p>
